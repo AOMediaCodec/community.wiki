@@ -33,15 +33,15 @@ Another option would be directly piping through ffmpeg to `aomenc`:_
 
 ### Sample command lines
 
-**2-Pass ABR 10bit @23.976fps**
+**2-Pass VBR 10bit 23.976fps**
 
 _1st Pass:_ `aomenc.exe --passes=2 --pass=1 --width=1920 --height=1080 --bit-depth=10 --fps=24000/1001 --target-bitrate=250 --fpf=stats.log --output=NUL input.y4m`
 
 _2nd Pass:_ `aomenc.exe --passes=2 --pass=2 --width=1920 --height=1080 --bit-depth=10 --fps=24000/1001 --target-bitrate=250 --fpf=stats.log --output=out.ivf input.y4m`
 
-**1-Pass Constant Quality 10bit @23.976fps**
+**1-Pass Constant Quality 10bit 23.976fps**
 
-`aomenc.exe  --passes=1 --bit-depth=10 --fps=24000/1001 --end-usage=q --cq-level=20 --output=out.ivf input.y4m`
+`aomenc.exe --passes=1 --bit-depth=10 --fps=24000/1001 --end-usage=q --cq-level=20 --output=out.ivf input.y4m`
 
 ### Common and important command lines
 | Command Line | Description  |
@@ -68,10 +68,10 @@ _2nd Pass:_ `aomenc.exe --passes=2 --pass=2 --width=1920 --height=1080 --bit-dep
 
 ### How to make Encoding faster
 
-Due to the ultra slow encoding, many people would ask themself, how to improve the encoding time.
+Due to the slow encoding, many people may ask themself, how to improve the encoding time.
 
-Here are some thoughts, commands and facts:
+Here are some examples how to do so:
 
-1. `--cpu-used=arg` The cpu-used setting is a speed setting. With lower Values you get slower encoding but better quality. With higher speeds you get faster encoding but worse quality. Recommended: 3 (Range: 0-5)
+1. `--cpu-used=arg` The cpu-used setting is a speed setting. With lowering the encoder values encoding will be slower and visual quality will increase at the same bitrate. Recommended: 3 (Range: 0-5)
 2. `--tile-columns=arg` and `--tile-rows=arg` - these settings split the video-image into columns and rows. Higher values may improve multi-threading capability and encoding speed, but the video quality decreases and the resulting file size is bigger.
-3. Instead of splitting the video-image into pieces, it's also possible to cut the video file into chunks, encode them parallel and Concatenate them later. [ffmpeg Concatenate](https://trac.ffmpeg.org/wiki/Concatenate) The Resulting size may be a little bit bigger, due the fact it may place more I-Frames. But the difference is pretty small, thus this option being a good way for longer videos.
+3. Instead of splitting the video-image into pieces, it's also possible to cut the video file into chunks, encode them parallel and Concatenate them later. [ffmpeg Concatenate](https://trac.ffmpeg.org/wiki/Concatenate) The Resulting size may be a little bit bigger, due the fact it may have a little overhead. A tool like [Av1an](https://github.com/master-of-zen/Av1an) may also be a viable option.
