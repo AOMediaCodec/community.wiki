@@ -77,3 +77,5 @@
 | --max-inter-rate | Max P-frame bitrate (pct). Maximum Percentage of the Target Bitrate given to P-Frames. | --max-inter-rate=50 |
 | --gf-cbr-boost | Boost for Golden Frame in CBR mode (pct) | --gf-cbr-boost=80 |
 | --lossless | Lossless mode (0: false (default), 1: true) | --lossless=0 |
+| --sframe-dist | S-Frame interval (frames) | --sframe-dist=15 |
+| --sframe-mode | S-Frame insertion mode (1..2) - useful for [Livestreaming](https://www.youtube.com/watch?v=o5sJX6VA34o) | --sframe-mode=0 |
