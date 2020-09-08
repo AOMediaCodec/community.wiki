@@ -58,7 +58,7 @@ _2nd Pass:_ `aomenc.exe --passes=2 --pass=2 --width=1920 --height=1080 --bit-dep
 | --end-usage=arg | Rate control mode (vbr, cbr, cq, q) |
 | --target-bitrate=arg | Bitrate (kbps) |
 | --cq-level=arg | Constant/Constrained Quality level |
-| --cpu-used=arg | CPU Used (0..5) - Speed/Quality Setting - Recommended: 3 - 0 = slowest - 5 = fastest |
+| --cpu-used=arg | CPU Used (0..9) - Speed/Quality Setting - Recommended: 4 - 0 = slowest - 9 = fastest |
 | --tile-columns=arg | Number of tile columns to use, log2 |
 | --tile-rows=arg | Number of tile rows to use, log2 |
 | --aq-mode=arg | Adaptive quantization mode (0: off (default), 1: variance 2: complexity, 3: cyclic refresh) |
@@ -72,6 +72,6 @@ Due to the slow encoding, many people may ask themself, how to improve the encod
 
 Here are some examples how to do so:
 
-1. `--cpu-used=arg` The cpu-used setting is a speed setting. With lowering the encoder values encoding will be slower and visual quality will increase at the same bitrate. Recommended: 3 (Range: 0-5)
-2. `--tile-columns=arg` and `--tile-rows=arg` - these settings split the video-image into columns and rows. Higher values may improve multi-threading capability and encoding speed, but the video quality decreases and the resulting file size is bigger.
-3. Instead of splitting the video-image into pieces, it's also possible to cut the video file into chunks, encode them parallel and Concatenate them later. [ffmpeg Concatenate](https://trac.ffmpeg.org/wiki/Concatenate) The Resulting size may be a little bit bigger, due the fact it may have a little overhead. A tool like [Av1an](https://github.com/master-of-zen/Av1an) may also be a viable option.
+1. `--cpu-used=arg` The cpu-used setting is a speed setting. With lowering the encoder values encoding will be slower and visual quality will increase at the same bitrate. Recommended: 4 (Range: 0-9)
+2. `--tile-columns=arg` and `--tile-rows=arg` - these settings split the video-image into columns and rows. Higher values may improve multi-threading capability and encoding speed, but the video quality decreases slightly and the resulting file size is slightly bigger.
+3. Instead of splitting the video-image into pieces, it's also possible to cut the video file into chunks, encode them parallel and Concatenate them later. [ffmpeg Concatenate](https://trac.ffmpeg.org/wiki/Concatenate). The Resulting size may be a little bit bigger, due the fact it may have a little overhead. A tool like [NEAV1E](https://github.com/Alkl58/NotEnoughAV1Encodes), [qEncoder](https://github.com/natis1/qencoder) or [Av1an](https://github.com/master-of-zen/Av1an) may also be a viable option.
