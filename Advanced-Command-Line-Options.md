@@ -66,8 +66,8 @@
 | --sharpness | Loop filter sharpness (0..7) | --sharpness=2 |
 | --static-thresh | Motion detection threshold |
 | --row-mt | Enable row based multi-threading (0: off, 1: on (default)) | --row-mt=1 |
-| --tile-columns | Number of tile columns to use, log2 | --tile-columns=2 (log2 of 2 = 1) |
-| --tile-rows | Number of tile rows to use, log2 | --tile-rows=2 (log2 of 2 = 1) |
+| --tile-columns | Number of tile columns to use, log2 | --tile-columns=2 (log2 of 2 = 4) |
+| --tile-rows | Number of tile rows to use, log2 | --tile-rows=1 (log2 of 1 = 2) |
 | --enable-tpl-model | RDO based on frame temporal dependency (0: off, 1: backward source based). This is required for deltaq mode. | --enable-tpl-model=1 |
 | --arnr-maxframes | AltRef max frames (0..15) | --arnr-maxframes=8 |
 | --arnr-strength | AltRef filter strength (0..6) | --arnr-strength=3 |
